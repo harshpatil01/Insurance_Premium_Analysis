@@ -6,6 +6,30 @@ This repository contains a comprehensive analysis and predictive modeling projec
 
 ---
 
+## Forecast Check · personal extension
+
+Compare two sets of cost forecasts against the same actual outcomes. Change the acceptable error, inspect the eight largest misses for either forecast and export a summary CSV. This AI-assisted extension uses 24 synthetic example rows. It evaluates existing predictions independently of the original internship models. It does not provide insurance quotes.
+
+**Try it locally** with Python 3 from the repository root. Open [Forecast Check](http://127.0.0.1:4225/) after starting the server.
+
+```sh
+python3 -m http.server 4225 --bind 127.0.0.1 --directory docs
+```
+
+Run the tests with Node.js 22 using `node --test tests/forecast.test.mjs`.
+
+Paste aggregate figures only, with one row per period or group. Use a single currency, omit identifying data and use the same reporting basis for both forecasts. The three columns can be in any order. Tabs and semicolons also work, including with decimal commas.
+
+```csv
+actual,A,B
+1500,1650,1400
+2700,2300,2800
+```
+
+**Worked example** — On the synthetic sample, B has lower mean absolute error (898.33 versus 1,560.42), yet A meets a ±500 limit on 12 of 24 rows versus three for B. At ±1,000 they each meet the limit on 16 rows. This example illustrates how the evaluation criterion can change the comparison.
+
+**Limits** — The chart displays the first 300 rows. Metrics and the aggregate export cover the full batch of up to 10,000 rows and 500,000 characters. Each row has equal weight. No performance claim about the original models follows from this example. The browser processes pasted numbers locally and clears them on reload.
+
 ## Project Overview
 
 ### Objective
