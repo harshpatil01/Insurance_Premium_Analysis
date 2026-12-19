@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: #142554;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main,
+header {
+  width: min(1140px, 93%);
+  margin: auto;
+}
+header,
+.line,
+.actions,
+.settings,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 18px 0;
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+a,
+.link {
+  font: 600 14px system-ui;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+.hero,
+#cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.hero {
+  background: #122961;
+  color: white;
+  align-items: center;
+  padding: 32px 3.5%;
+  border-radius: 24px;
+  gap: 4%;
+}
+small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b9cdfa;
+}
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 4.7vw, 65px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  margin: 10px 0 16px;
+}
+em {
+  color: #ffb280;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+p,
+figcaption,
+.settings span,
+dt {
+  color: #53617b;
+  font-size: 14px;
+}
+p {
+  margin: 6px 0 14px;
+}
+.hero p {
+  color: #dbe5ff;
+  max-width: 50ch;
+  font-size: 16px;
+}
+.actions,
+.settings {
+  justify-content: flex-start;
+}
+.actions {
+  margin-top: 20px;
+}
+button,
+input,
+textarea {
+  font: 600 14px system-ui;
+  border-radius: 10px;
+  padding: 11px 16px;
+  border: 1px solid #c5d0e7;
+}
+button {
+  background: #234bd4;
+  color: white;
+  cursor: pointer;
+  border-color: transparent;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+button:disabled {
+  opacity: 0.5;
+}
+.hero button {
+  background: white;
+  color: #142554;
+}
+#download {
+  background: transparent;
+  color: white;
+  border-color: #96abda;
+}
+.link {
+  background: none;
+  color: #214bbc;
+  padding: 5px 0;
+}
+figure,
+.panel,
+dialog {
+  background: white;
+  color: #142554;
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid #dae1ee;
+  min-width: 0;
+}
+figure {
+  padding: 16px;
+}
+figcaption {
+  text-align: center;
+  font-size: 12px;
+}
+svg {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  fill: #53617b;
+}
+.a,
+article:first-child strong,
+header span {
+  color: #234bd4;
+}
+.b,
+article + article strong {
+  color: #b04113;
+}
+main > .line {
+  padding: 15px 0;
+}
+.panel {
+  margin-bottom: 20px;
+}
+.settings label {
+  font-weight: 650;
+}
+input {
+  width: 140px;
+}
+#verdict {
+  margin: 15px 0;
+  color: #142554;
+}
+article {
+  border-radius: 14px;
+  padding: 18px;
+  background: #eff4ff;
+  min-width: 0;
+}
+article + article {
+  background: #fff3ec;
+}
+progress {
+  width: 100%;
+  accent-color: #234bd4;
+}
+article + article progress {
+  accent-color: #c94c14;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+dt {
+  font-size: 12px;
+}
+#choices button {
+  padding: 7px 17px;
+}
+button[aria-pressed="false"],
+#cancel {
+  background: #edf1fa;
+  color: #142554;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e3e7f1;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+#method {
+  padding: 12px 0 32px;
+  max-width: 96ch;
+}
+dialog {
+  width: min(520px, 94%);
+}
+dialog::backdrop {
+  background: #101b3888;
+}
+textarea {
+  width: 100%;
+  font-weight: 400;
+  margin-top: 8px;
+}
+#warning {
+  color: #a63612;
+}
+@media (max-width: 980px) {
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  #cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero,
+  .panel {
+    padding: 17px;
+  }
+  figure {
+    padding: 10px;
+  }
+  header {
+    font-size: 17px;
+  }
+  nav a,
+  .link,
+  .actions button,
+  main > .line {
+    font-size: 13px;
+  }
+  .actions button {
+    padding: 11px;
+  }
+  figcaption {
+    font-size: 10px;
+  }
+  .settings span {
+    font-size: 12px;
+  }
+  .settings {
+    gap: 7px;
+  }
+  input {
+    width: 115px;
+  }
+  nav {
+    gap: 8px;
+  }
+}
