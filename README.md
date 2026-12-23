@@ -1,12 +1,8 @@
-# Insurance Prediction Analysis and Dashboard
+# Forecast Check
+
+**Cost Forecast Evaluation**
 
 [Open Forecast Check in your browser](https://harshpatil01.github.io/Insurance_Premium_Analysis/) · Personal demo with synthetic examples
-
-> **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
-
-This repository contains a comprehensive analysis and predictive modeling project aimed at forecasting insurance expenses based on personal attributes such as age, BMI, smoking status, and region. The project uses multiple machine learning techniques, exploratory data analysis (EDA), and a user-friendly interactive dashboard built with Streamlit.
-
----
 
 ## Forecast Check · personal extension
 
@@ -32,7 +28,11 @@ actual,A,B
 
 **Limits** — The chart displays the first 300 rows. Metrics and the aggregate export cover the full batch of up to 10,000 rows and 500,000 characters. Each row has equal weight. No performance claim about the original models follows from this example. The browser processes pasted numbers locally and clears them on reload.
 
-## Project Overview
+## Insurance Prediction Analysis and Dashboard – Original Training Project
+
+> **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
+
+This repository contains a comprehensive analysis and predictive modeling project aimed at forecasting insurance expenses based on personal attributes such as age, BMI, smoking status, and region. The project uses multiple machine learning techniques, exploratory data analysis (EDA), and a user-friendly interactive dashboard built with Streamlit.
 
 ### Objective
 - Analyze factors affecting medical expenses.
