@@ -28,7 +28,7 @@ actual,A,B
 
 **Limits** — The chart displays the first 300 rows. Metrics and the aggregate export cover the full batch of up to 10,000 rows and 500,000 characters. Each row has equal weight. No performance claim about the original models follows from this example. The browser processes pasted numbers locally and clears them on reload.
 
-## Insurance Prediction Analysis and Dashboard – Original Training Project
+## Insurance Prediction Analysis and Dashboard – Original Internship Project
 
 > **Context:** Data science internship project at Ai Variant (2024–2025), built on a public dataset. Shared with no confidential company data.
 
