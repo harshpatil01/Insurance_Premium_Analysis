@@ -51,9 +51,10 @@ a:hover,
   background: #122961;
   color: white;
   align-items: center;
-  padding: 32px 3.5%;
-  border-radius: 24px;
+  padding: 32px 34px;
+  border-radius: 14px;
   gap: 4%;
+  grid-template-columns: 0.9fr 1.1fr;
 }
 small {
   font-size: 11px;
@@ -308,5 +309,129 @@ textarea {
   }
   nav {
     gap: 8px;
+  }
+}
+
+/* Hero variance sheet. */
+.sheet {
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #eef2fa;
+  border-bottom: 1px solid #dae1ee;
+  font-size: 12px;
+  color: #53617b;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+.tabs button {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: transparent;
+  color: #53617b;
+  border: 1px solid transparent;
+}
+.tabs button[aria-selected="true"] {
+  background: white;
+  color: #142554;
+  border-color: #dae1ee;
+}
+#view-chart {
+  padding: 14px 16px 4px;
+}
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    500 12.5px ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+table.grid th,
+table.grid td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid #edf0f6;
+  border-right: 1px solid #edf0f6;
+  white-space: nowrap;
+}
+table.grid th:first-child,
+table.grid td:first-child {
+  text-align: center;
+  color: #8a95ab;
+  background: #f7f9fc;
+  width: 34px;
+}
+table.grid thead th {
+  font:
+    700 11px system-ui,
+    sans-serif;
+  color: #53617b;
+  background: #f7f9fc;
+}
+table.grid td.ok {
+  color: #146c43;
+  background: #e8f6ee;
+}
+table.grid td.miss {
+  color: #a63612;
+  background: #fdeee6;
+}
+table.grid tr.cursor td {
+  box-shadow:
+    inset 0 2px 0 #234bd4,
+    inset 0 -2px 0 #234bd4;
+}
+table.grid tr.cursor td:first-child {
+  background: #234bd4;
+  color: white;
+}
+table.grid tfoot th,
+table.grid tfoot td {
+  font-weight: 700;
+  color: #142554;
+  background: #f7f9fc;
+  border-bottom: 0;
+}
+.sheet figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid #dae1ee;
+  text-align: left;
+  font-size: 11.5px;
+}
+.sheet figcaption .link {
+  font-size: 12px;
+  padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.grid tbody tr.enter {
+    animation: sheet-in 0.45s ease both;
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .sheet {
+    overflow-x: auto;
   }
 }

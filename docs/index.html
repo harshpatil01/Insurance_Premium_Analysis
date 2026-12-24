@@ -41,19 +41,72 @@
             ><button id="download">Export summary ↓</button>
           </div>
         </div>
-        <figure>
-          <div class="line">
-            <strong>Actual vs forecast</strong>
-            <div><b class="a">● A</b> &nbsp; <b class="b">◆ B</b></div>
+        <figure class="sheet">
+          <div class="sheet-bar">
+            <div class="tabs" role="tablist" aria-label="Hero view">
+              <button
+                role="tab"
+                id="tab-sheet"
+                aria-selected="true"
+                aria-controls="view-sheet"
+              >
+                Variance</button
+              ><button
+                role="tab"
+                id="tab-chart"
+                aria-selected="false"
+                aria-controls="view-chart"
+              >
+                Chart
+              </button>
+            </div>
+            <span id="sheet-pos"></span>
           </div>
-          <svg
-            id="plot"
-            viewBox="0 0 400 205"
-            role="img"
-            aria-label="Actual cost on the horizontal axis and forecast cost on the vertical axis"
-          ></svg>
+          <div id="view-sheet" role="tabpanel" aria-labelledby="tab-sheet">
+            <table class="grid">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Actual</th>
+                  <th class="a">Fcst A</th>
+                  <th>Var A</th>
+                  <th class="b">Fcst B</th>
+                  <th>Var B</th>
+                </tr>
+              </thead>
+              <tbody id="sheet"></tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="2">MAE</th>
+                  <td colspan="2" id="mae-a"></td>
+                  <td colspan="2" id="mae-b"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div
+            id="view-chart"
+            role="tabpanel"
+            aria-labelledby="tab-chart"
+            hidden
+          >
+            <div class="line">
+              <strong>Actual vs forecast</strong>
+              <div><b class="a">● A</b> &nbsp; <b class="b">◆ B</b></div>
+            </div>
+            <svg
+              id="plot"
+              viewBox="0 0 400 205"
+              role="img"
+              aria-label="Actual cost on the horizontal axis and forecast cost on the vertical axis"
+            ></svg>
+          </div>
           <figcaption>
-            Above the line = overestimate · Below = underestimate
+            <span id="sheet-note"
+              >Green = within your limit · red = outside · variance = forecast −
+              actual</span
+            >
+            <button type="button" class="link" id="sheet-pause">Pause</button>
           </figcaption>
         </figure>
       </section>
