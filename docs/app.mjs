@@ -134,14 +134,77 @@ function render() {
       tr.append(node("td", value));
     el("errors").append(tr);
   }
+  sheet();
   el("a").setAttribute("aria-pressed", column === 1);
   el("b").setAttribute("aria-pressed", column === 2);
 }
+// Hero variance sheet: a window of rows that steps through the data like a
+// reviewer moving down a spreadsheet. Colours follow the current limit.
+const WINDOW = 7;
+const STEP_MS = 1800;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let cursor = 0,
+  sheetTimer = 0,
+  sheetPaused = false;
+function sheet(stepped = false) {
+  const tol = limit();
+  const valid = Number.isFinite(tol) && el("limit").validity.valid;
+  const n = rows.length;
+  const first = Math.max(0, Math.min(cursor - 3, n - WINDOW));
+  el("sheet").replaceChildren();
+  rows.slice(first, first + WINDOW).forEach(([actual, a, b], i) => {
+    const id = first + i;
+    const tr = node("tr", "");
+    if (id === cursor) tr.className = "cursor";
+    if (stepped && id === first + WINDOW - 1 && cursor > 3)
+      tr.classList.add("enter");
+    tr.append(node("td", id + 1), node("td", amount(actual)));
+    for (const f of [a, b]) {
+      const v = f - actual;
+      const cell = node("td", (v > 0 ? "+" : "") + amount(v));
+      if (valid) cell.className = Math.abs(v) <= tol ? "ok" : "miss";
+      tr.append(node("td", amount(f)), cell);
+    }
+    el("sheet").append(tr);
+  });
+  const [ma, mb] = [1, 2].map((c) => metrics(rows, c, tol));
+  el("mae-a").textContent = amount(ma.mae);
+  el("mae-b").textContent = amount(mb.mae);
+  el("sheet-pos").textContent = "Row " + (cursor + 1) + " of " + n;
+}
+function sheetSync() {
+  clearInterval(sheetTimer);
+  const live = !sheetPaused && !reduced.matches && !document.hidden;
+  el("sheet-pause").hidden = reduced.matches;
+  el("sheet-pause").textContent = sheetPaused ? "Play" : "Pause";
+  if (live)
+    sheetTimer = setInterval(() => {
+      cursor = (cursor + 1) % rows.length;
+      sheet(true);
+    }, STEP_MS);
+}
+el("sheet-pause").onclick = () => {
+  sheetPaused = !sheetPaused;
+  sheetSync();
+};
+reduced.addEventListener("change", sheetSync);
+document.addEventListener("visibilitychange", sheetSync);
+for (const [tab, view, other, otherView] of [
+  ["tab-sheet", "view-sheet", "tab-chart", "view-chart"],
+  ["tab-chart", "view-chart", "tab-sheet", "view-sheet"],
+])
+  el(tab).onclick = () => {
+    el(tab).setAttribute("aria-selected", "true");
+    el(other).setAttribute("aria-selected", "false");
+    el(view).hidden = false;
+    el(otherView).hidden = true;
+  };
 function start(data, label) {
   rows = data;
   source = label;
   column = 1;
   el("limit").value = "500";
+  cursor = 0;
   chart();
   render();
 }
@@ -180,3 +243,4 @@ el("download").onclick = () => {
 };
 chart();
 render();
+sheetSync();
